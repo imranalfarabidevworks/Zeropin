@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-brand-black text-brand-text-primary;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-brand-charcoal;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-brand-muted rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-lime/60;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-brand-lime/30 text-brand-text-primary;
+  }
+}
+
+@layer utilities {
+  /* Glassmorphism helper */
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  /* Gradient text helper */
+  .text-gradient-lime {
+    @apply bg-gradient-to-r from-brand-lime to-brand-lime-dim bg-clip-text text-transparent;
+  }
+
+  /* Lime glow box-shadow */
+  .shadow-lime {
+    box-shadow: 0 0 30px rgba(200, 255, 0, 0.15);
+  }
+
+  /* Paused animation */
+  .paused {
+    animation-play-state: paused;
+  }
+}
